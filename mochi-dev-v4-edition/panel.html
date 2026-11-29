@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mochi</title><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="panel.css"></head>
+<body>
+<header><img src="icons/48.png" width="34" height="34" alt=""><h1>Mochi</h1></header>
+<nav>
+  <button data-tab="tabs" class="on">Tabs</button><button data-tab="pack">Backpack</button><button data-tab="speed">Speed</button><button data-tab="forms">Forms</button><button data-tab="files">Files</button><button data-tab="settings">Settings</button>
+</nav>
+<p id="msg" role="status"></p>
+
+<section id="tabs">
+  <h2>Save this tab</h2>
+  <textarea id="note" rows="2" maxlength="500" placeholder="Why are you keeping it?"></textarea>
+  <div class="row"><label>Keep for <select id="days"><option value="1">1 day</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label></div>
+  <div class="row"><button id="save" class="main">Save</button><button id="saveClose">Save and close tab</button></div>
+  <h2>Unfinished work</h2><ul id="drafts"></ul>
+  <h2>Saved tabs</h2><ul id="saved"></ul>
+</section>
+
+<section id="pack" hidden>
+  <h2>Pack a task</h2>
+  <label>Task name<input id="packName" maxlength="60" placeholder="College applications"></label>
+  <label>What will you do next?<input id="packNext" maxlength="300" placeholder="Compare the fees"></label>
+  <label>Keep for<select id="packDays"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select></label>
+  <small>Tabs to put in</small><div id="packTabs"></div>
+  <div class="row"><button id="packCreate" class="main">Pack it</button></div>
+  <h2>My backpacks</h2><ul id="packs"></ul>
+  <p class="hint">Highlights from the <b>Keep</b> button go into the backpack marked "Collecting highlights". Packed typing is a copy from when you packed or updated it. Changing "Keep for" restarts the time. Everything stays in this browser without encryption.</p>
+</section>
+
+<section id="speed" hidden>
+  <small id="live"></small>
+  <div id="total" class="big"></div>
+  <p id="ram"></p><div class="bar"><i id="rambar"></i></div>
+  <div id="why" class="hint" hidden>Per-tab and browser memory are not available in this version of your browser. Chrome gives them to extensions only on its <b>Dev channel</b>, with Mochi's Dev edition. In regular Chrome, press <b>Shift+Esc</b> (Windows, Linux) or use Menu, More tools, Task Manager.</div>
+  <button id="sleep" class="main">Sleep idle tabs</button>
+  <p class="hint">Sleeps background tabs unused for 10 minutes. It skips pinned tabs, tabs playing sound, and pages where it sees typing or a chosen file. A sleeping tab reloads when you open it, so save anything important first.</p>
+  <h2 id="listTitle">Tabs</h2><ul id="tabList"></ul>
+  <h2>Extensions</h2>
+  <button id="exts">Show my extensions</button><ul id="extList"></ul>
+</section>
+
+<section id="forms" hidden>
+  <button id="fill" class="main">Fill this page's form</button>
+  <p class="hint">Fills only empty, visible fields it recognises. It never submits.</p>
+  <h2>My details</h2>
+  <form id="profile">
+    <label>First name<input name="firstName"></label><label>Last name<input name="lastName"></label>
+    <label>Email<input name="email" type="email"></label><label>Phone<input name="phone"></label>
+    <label>Street address<input name="address"></label><label>City<input name="city"></label>
+    <label>State<input name="state"></label><label>Postal / PIN code<input name="postal"></label>
+    <label>Country<input name="country"></label><label>Company / college<input name="company"></label>
+    <label>Website<input name="website"></label>
+    <button class="main">Save details</button><button type="button" id="forget">Erase</button>
+  </form>
+  <p class="hint">Stored only in this browser, without encryption, until you erase it. Do not add passwords, card or ID numbers.</p>
+</section>
+
+<section id="files" hidden>
+  <h2>Fix an image for upload</h2>
+  <input type="file" id="file" accept="image/*">
+  <label>Format<select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option><option value="application/pdf">PDF (one page)</option></select></label>
+  <label>Maximum size (KB)<input type="number" id="maxKB" value="200" min="5" max="10000"></label>
+  <label>Longest side (pixels)<input type="number" id="maxSide" value="2000" min="100" max="6000"></label>
+  <button id="convert" class="main">Convert and compress</button>
+  <div id="result" hidden>
+    <p id="info"></p><img id="preview" alt="Preview of the fixed image">
+    <div class="row"><a id="download" class="btn">Download</a></div>
+    <label>Upload box on this page<select id="boxes"></select></label>
+    <div class="row"><button id="refresh">Find boxes</button><button id="attach">Put file in box</button></div>
+  </div>
+  <p class="hint">Works on images, on your device. It cannot yet shrink existing PDFs, Word files or videos. Transparent areas turn white in JPG and PDF.</p>
+</section>
+
+<section id="settings" hidden>
+  <label class="check"><input type="checkbox" data-set="buddy">Show Mochi on pages</label>
+  <label class="check"><input type="checkbox" data-set="drafts">Remember unfinished typing</label>
+  <label class="check"><input type="checkbox" data-set="warnClose">Ask before closing a page I typed on</label>
+  <label>How lively is Mochi?<select data-set="lively"><option value="playful">Playful: sometimes changes its spot</option><option value="calm">Calm: keeps its spot</option><option value="still">Still: stays where you drop it</option></select></label>
+  <label>Move to an edge after standing for<select data-set="settleSecs"><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></label>
+  <label>Delete drafts after<select data-set="draftDays"><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option></select></label>
+  <label>Default time for saved tabs<select data-set="tabDays"><option value="1">1 day</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label>
+  <label>Translate into<select data-set="language"><option value="">Browser language</option><option value="en">English</option><option value="hi">Hindi</option><option value="bn">Bengali</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="mr">Marathi</option><option value="kn">Kannada</option><option value="es">Spanish</option><option value="fr">French</option></select></label>
+  <label class="check"><input type="checkbox" id="siteHide">Hide Mochi on this site</label>
+  <label class="check"><input type="checkbox" id="siteNoDraft">Never save drafts on this site</label>
+  <h2>What Mochi has learned</h2>
+  <p id="habits"></p>
+  <button id="forgetHabits">Reset what it learned</button>
+  <p id="usage"></p>
+  <button id="wipe">Delete all drafts, saved tabs and backpacks</button>
+  <p class="hint">Drafts skip fields that look like passwords, one-time codes, card, bank or ID numbers. This check can miss unusual fields, and free-text boxes may hold private text, so turn drafts off on sensitive sites. Text you ask me to explain is sent to dictionaryapi.dev or Wikipedia.</p>
+</section>
+<script src="files.js"></script><script src="panel.js"></script>
+</body></html>
