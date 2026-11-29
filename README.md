@@ -2,7 +2,7 @@
 
 Mochi is a lightweight Chromium extension with a small animated companion that helps with everyday browsing problems. It needs no account or API key, and has no build step or external libraries.
 
-> **Status:** early version (v0.3). It has been tested in Chromium on local test pages. Some features, including live lookups and translation, still need testing in everyday browsers.
+> **Status:** early version (v0.4). It has been tested in Chromium on local test pages. Some features, including live lookups and translation, still need testing in everyday browsers.
 
 ## Features
 
